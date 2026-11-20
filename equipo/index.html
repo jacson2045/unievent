@@ -342,6 +342,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../trazabilidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de trazabilidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -366,10 +393,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -387,8 +414,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -570,10 +597,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -591,8 +618,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -754,6 +781,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#microservicios-del-integrante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microservicios del integrante
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-tecnica-propia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisión técnica propia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#evidencia-del-aporte" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -875,6 +924,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#microservicios-del-integrante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microservicios del integrante
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-tecnica-propia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisión técnica propia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#evidencia-del-aporte" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -988,6 +1059,59 @@ de todas las capas del sistema:</p>
 <tr>
 <td>Documentación</td>
 <td>Este sitio MkDocs, README y guía de ejecución</td>
+</tr>
+</tbody>
+</table>
+<h2 id="microservicios-del-integrante">Microservicios del integrante<a class="headerlink" href="#microservicios-del-integrante" title="Permanent link">&para;</a></h2>
+<p>Al ser un proyecto individual, el integrante es responsable de las cinco dimensiones de la
+<a href="../trazabilidad/">matriz de trazabilidad</a>. Sus dos microservicios principales son:</p>
+<table>
+<thead>
+<tr>
+<th>Microservicio</th>
+<th>Tipo</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enrollment-service</code></td>
+<td><strong>Transaccional</strong></td>
+<td>Crea la inscripción, reserva el cupo, inicia el pago con Mercado Pago y, si el pago se rechaza, compensa anulando la inscripción. Cada operación es idempotente y publica eventos de negocio en Kafka.</td>
+</tr>
+<tr>
+<td><code>event-service</code></td>
+<td>De dominio</td>
+<td>Administra los eventos y sus cupos; responde a enrollment-service por Feign y mantiene el contador de inscritos consumiendo Kafka de forma idempotente.</td>
+</tr>
+</tbody>
+</table>
+<p>Los demás servicios (<code>auth-service</code>, <code>notification-service</code>, API Gateway, Discovery Server y
+Config Server) también fueron desarrollados por el integrante.</p>
+<h2 id="decision-tecnica-propia">Decisión técnica propia<a class="headerlink" href="#decision-tecnica-propia" title="Permanent link">&para;</a></h2>
+<p><strong>Notificaciones y contador de inscritos por eventos en Kafka, no por llamadas síncronas.</strong></p>
+<p>Al confirmarse o cancelarse una inscripción, enrollment-service no llama a event-service ni a
+notification-service: publica un evento en el tópico <code>unievent.inscripciones</code> y cada servicio lo
+consume por su cuenta.</p>
+<table>
+<thead>
+<tr>
+<th>Lo que gana</th>
+<th>Lo que cuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La inscripción no depende de que notification-service esté arriba: si cae, los eventos esperan en Kafka y se procesan al volver (demostrable en vivo).</td>
+<td><strong>Consistencia eventual:</strong> el contador de inscritos y la notificación se actualizan unos instantes después, no en la misma transacción.</td>
+</tr>
+<tr>
+<td>Servicios desacoplados: se puede agregar otro consumidor (por ejemplo, correos) sin tocar enrollment-service.</td>
+<td>Más infraestructura que operar (Kafka) y más difícil de depurar; se mitigó con trazas en Zipkin que cruzan Kafka.</td>
+</tr>
+<tr>
+<td>Se puede escalar cada consumidor por separado (el tópico tiene 3 particiones).</td>
+<td>Un mensaje puede llegar más de una vez: obligó a hacer <strong>consumidores idempotentes</strong> con la tabla <code>eventos_procesados</code> (CP-14, CP-15).</td>
 </tr>
 </tbody>
 </table>

@@ -342,10 +342,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#valor" class="md-nav__link">
+  <a href="#que-gana-el-negocio" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Valor
+        Qué gana el negocio
       
     </span>
   </a>
@@ -453,6 +453,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="trazabilidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de trazabilidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -477,10 +504,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -498,8 +525,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -681,10 +708,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -702,8 +729,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -906,10 +933,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#valor" class="md-nav__link">
+  <a href="#que-gana-el-negocio" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Valor
+        Qué gana el negocio
       
     </span>
   </a>
@@ -1002,14 +1029,80 @@ negocio en <strong>Kafka</strong>):</p>
 </tr>
 </tbody>
 </table>
-<h2 id="valor">Valor<a class="headerlink" href="#valor" title="Permanent link">&para;</a></h2>
+<h2 id="que-gana-el-negocio">Qué gana el negocio<a class="headerlink" href="#que-gana-el-negocio" title="Permanent link">&para;</a></h2>
+<p>Cada valor está anclado a una dimensión de la <a href="trazabilidad/">matriz de trazabilidad</a> y declara
+hasta dónde está comprobado:</p>
 <ul>
-<li><strong>Un solo lugar</strong> para publicar, inscribir, cobrar y controlar asistencia.</li>
-<li><strong>Información en tiempo real</strong>: cupos, pagos y asistencia actualizados por eventos de negocio.</li>
-<li><strong>Seguro</strong>: autenticación con JWT, autorización por rol y por dueño de cada recurso.</li>
-<li><strong>Resiliente y observable</strong>: balanceo con Eureka, reintentos, circuit breaker, métricas, paneles y
-  trazas distribuidas.</li>
+<li><strong>Prueba automática:</strong> lo verifica la suite E2E contra el sistema real.</li>
+<li><strong>Demostrable en vivo:</strong> se muestra en la demo, pero no tiene prueba automática.</li>
+<li><strong>Supuesto:</strong> beneficio esperado que este proyecto no midió.</li>
 </ul>
+<table>
+<thead>
+<tr>
+<th>Valor para la universidad</th>
+<th>Dimensión</th>
+<th>Grado de comprobación</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inscripción y cobro en línea, sin formularios sueltos ni verificación manual de pagos</td>
+<td>D3</td>
+<td>Prueba automática</td>
+<td>CP-12, CP-21, CP-23</td>
+</tr>
+<tr>
+<td>El organizador sabe en todo momento cuántos cupos quedan; no se sobrevende un evento</td>
+<td>D2, D3</td>
+<td>Prueba automática</td>
+<td>CP-14, CP-24</td>
+</tr>
+<tr>
+<td>Asistencia con código QR en lugar de listas en papel, sin registros duplicados</td>
+<td>D3</td>
+<td>Prueba automática</td>
+<td>CP-19, CP-20</td>
+</tr>
+<tr>
+<td>El estudiante recibe la confirmación sin que el organizador intervenga</td>
+<td>D4</td>
+<td>Prueba automática</td>
+<td>CP-15</td>
+</tr>
+<tr>
+<td>Cada usuario solo ve y modifica lo suyo (datos y pagos protegidos)</td>
+<td>D1, D2, D3</td>
+<td>Prueba automática</td>
+<td>CP-06, CP-10, CP-16, CP-22</td>
+</tr>
+<tr>
+<td>Un pago rechazado libera el cupo y se informa al estudiante</td>
+<td>D3</td>
+<td>Demostrable en vivo</td>
+<td>H-06, <a href="datos/#compensacion-patron-saga-simplificado">compensación</a></td>
+</tr>
+<tr>
+<td>La caída de una réplica o de un servicio no detiene toda la plataforma</td>
+<td>D3, D5</td>
+<td>Demostrable en vivo</td>
+<td>H-10, H-11, H-12</td>
+</tr>
+<tr>
+<td>Los problemas se diagnostican rápido con métricas, paneles y trazas</td>
+<td>D5</td>
+<td>Demostrable en vivo</td>
+<td>Grafana, Zipkin</td>
+</tr>
+<tr>
+<td>Menos horas del personal en difusión, inscripción y control de pagos</td>
+<td>D2, D3</td>
+<td>Supuesto</td>
+<td>No se midió con usuarios reales</td>
+</tr>
+</tbody>
+</table>
 <h2 id="tecnologias">Tecnologías<a class="headerlink" href="#tecnologias" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1071,6 +1164,10 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <tr>
 <td><a href="uso/">Uso del sistema</a></td>
 <td>Flujo principal por rol y guía rápida de la API</td>
+</tr>
+<tr>
+<td><a href="trazabilidad/">Matriz de trazabilidad</a></td>
+<td>Dimensiones, indicadores, técnicas y evidencias</td>
 </tr>
 <tr>
 <td><a href="arquitectura/">Arquitectura</a></td>
