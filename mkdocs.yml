@@ -33,6 +33,7 @@ nav:
   - Inicio: index.md
   - Instalación y ejecución: ejecucion.md
   - Uso del sistema: uso.md
+  - Matriz de trazabilidad: trazabilidad.md
   - Arquitectura:
       - Arquitectura distribuida: arquitectura.md
       - Microservicios y API: microservicios.md
