@@ -1,0 +1,47 @@
+server:
+  port: 8088
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:15437/pagatu_notificacion_db
+    username: pagatu
+    password: ${NOTIFICACION_DB_PASSWORD:pagatu}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: localhost:29092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+    consumer:
+      group-id: yacsoncarrizales-notificacion-ms
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.value.default.type: pe.edu.upeu.yacsoncarrizales.notificacion.messaging.NotificacionEvento
+        spring.json.trusted.packages: pe.edu.upeu.yacsoncarrizales.notificacion.messaging
+        spring.json.use.type.headers: false
+
+app:
+  kafka:
+    topic:
+      eventos: notificacion-eventos
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+eureka:
+  instance:
+    hostname: host.docker.internal

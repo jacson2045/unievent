@@ -1,0 +1,16 @@
+services:
+  postgres-notificacion-dev:
+    image: postgres:16
+    container_name: yacsoncarrizales-postgres-notificacion-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pagatu_notificacion_db
+      POSTGRES_USER: pagatu
+      POSTGRES_PASSWORD: ${NOTIFICACION_DB_PASSWORD:-pagatu}
+    ports:
+      - "15437:5432"
+    volumes:
+      - yacsoncarrizales_notificacion_dev_data:/var/lib/postgresql/data
+
+volumes:
+  yacsoncarrizales_notificacion_dev_data:

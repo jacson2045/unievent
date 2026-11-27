@@ -65,6 +65,10 @@ spring:
               uri: lb://notification-service
               predicates:
                 - Path=/api/notificaciones/**
+            - id: yacsoncarrizales-notificacion-ms
+              uri: lb://yacsoncarrizales-notificacion-ms
+              predicates:
+                - Path=/api/v1/notificaciones/**
             # Monitoreo: solo el health check de cada servicio (lo usa el panel del administrador).
             - id: monitor-auth
               uri: lb://auth-service

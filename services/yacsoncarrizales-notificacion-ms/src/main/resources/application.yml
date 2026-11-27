@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: yacsoncarrizales-notificacion-ms
+  profiles:
+    active: dev
+  config:
+    import: configserver:${CONFIG_SERVER_URL:http://localhost:18888}
